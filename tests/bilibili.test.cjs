@@ -1,0 +1,21 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const LectureLane = require('../extension/session.js');
+const source = fs.readFileSync(require('node:path').join(__dirname, '../extension/bilibili.js'), 'utf8');
+for (const layout of ['video', 'promoted', 'carousel', 'live', 'live-floor']) test(`${layout}: masks thumbnail, preserves title, and restores on pause`, async () => {
+  const classes = new Set();
+  const thumbnail = { classList: { add: c => classes.add(c), remove: c => classes.delete(c) } };
+  const heading = { textContent: '今天吃什么', getAttribute: () => null };
+  const card = { parentElement: { closest: () => null }, querySelector: selector => selector === 'a' || (selector.startsWith('a[') && layout === 'video') ? { getAttribute: () => null, textContent: layout === 'carousel' ? heading.textContent : '' } : selector.includes('--tit') && layout !== 'carousel' ? heading : null, querySelectorAll: () => [thumbnail] };
+  let storageListener, pending;
+  const document = { documentElement: { setAttribute() {}, classList: { toggle() {} } }, querySelectorAll: selector => selector === '.ll-bili-muted' ? classes.has('ll-bili-muted') ? [thumbnail] : [] : (layout === 'live' && !selector.includes('.bili-live-card')) || (layout === 'live-floor' && !selector.includes('.floor-card.single-card')) ? [] : [card], querySelector: () => null, addEventListener() {} };
+  vm.runInNewContext(source, { LectureLane, LectureVideos: { videoFromTab: () => null }, location: { href: 'https://www.bilibili.com/' }, document, chrome: { storage: { local: { get: async () => ({ session: { ...LectureLane.defaults, enabled: true, dataSaver: false, topics: '数据库' } }) }, onChanged: { addListener: fn => { storageListener = fn; } } }, runtime: { id: 'test-extension', sendMessage: async () => ({ ok: true }), onMessage: { addListener() {} } } }, MutationObserver: class { observe() {} }, setTimeout: fn => { pending = fn; return 1; }, clearTimeout() {} });
+  await new Promise(resolve => setImmediate(resolve));
+  pending();
+  assert.equal(classes.has('ll-bili-muted'), true);
+  assert.equal(heading.textContent, '今天吃什么');
+  storageListener({ session: { newValue: { ...LectureLane.defaults, enabled: false } } }, 'local'); pending();
+  assert.equal(classes.has('ll-bili-muted'), false);
+});

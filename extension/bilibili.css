@@ -1,0 +1,19 @@
+/* Visibility keeps Bilibili cards filled without collapsing its infinite feed. */
+.ll-bili-muted,.ll-bili-muted *{visibility:hidden!important;pointer-events:none!important}
+html[data-lecture-lane-bilibili="on"]:not(.ll-bili-show-comments) :is(#commentapp,#comment,.comment-container,bili-comments){display:none!important}
+html[data-lecture-lane-bilibili="on"].ll-bili-show-comments :is(#commentapp,#comment,.comment-container,bili-comments){display:block!important;visibility:visible!important}
+html.ll-bili-show-thumbnails .ll-bili-muted,html.ll-bili-show-thumbnails .ll-bili-muted *{visibility:visible!important;pointer-events:auto!important}
+.ll-bili-controls-v2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ll-bili-controls-v2{position:relative;z-index:2}
+.ll-bili-controls-v2 button{border:0;border-radius:7px;background:#dce8c7;color:#244a36;padding:7px 10px;cursor:pointer;font:12px system-ui,sans-serif}
+.ll-bili-controls-v2 button[hidden]{display:none!important}
+.ll-bili-controls-v2 button:focus-visible{outline:2px solid #8eac63;outline-offset:2px}
+
+/* Old controls can survive extension reloads; only the new row is interactive. */
+.ll-bili-controls{display:none!important}
+html[data-ll-bili-comments="show"] :is(#commentapp,#comment,.comment-container,bili-comments){display:block!important;visibility:visible!important}
+html[data-ll-bili-thumbnails="show"] .ll-bili-muted,html[data-ll-bili-thumbnails="show"] .ll-bili-muted *{visibility:visible!important;pointer-events:auto!important}
+#ll-bili-panel{position:fixed;bottom:22px;left:22px;z-index:2100;display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#f1f5e6;border:1px solid #c5d1ac;border-radius:12px;box-shadow:0 8px 30px #0003}
+#ll-bili-panel[hidden]{display:none!important}
+#ll-bili-panel button{border:0;border-radius:7px;background:#dce8c7;color:#244a36;padding:7px 10px;cursor:pointer;font:12px system-ui,sans-serif}
+html[data-lecture-lane-bilibili="on"][data-ll-bili-comments="show"] :is(#commentapp,#comment,.comment-container,bili-comments){display:block!important;visibility:visible!important}

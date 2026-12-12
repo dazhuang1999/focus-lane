@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lecture Lane</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><img class="mark" src="icons/icon-48.png" srcset="icons/icon-128.png 2x" width="48" height="48" alt=""><div><h1>Lecture Lane</h1><p>A little less noise. A lot more learning.</p></div></header>
+<div class="session"><span id="status">Focus is off</span><button id="focus-toggle" class="primary" type="button">Start focus</button></div>
+<label class="check"><input type="checkbox" id="data-saver"> Save data: block thumbnail downloads</label><p class="hint">During focus, blocks thumbnails for all videos, except course playlists containing a saved video. Already-loaded images use no extra data; refresh a page to clear them. After pausing, refresh to restore blocked images.</p><p id="network-status" class="hint" role="status"></p><p id="message" role="status"></p>
+<section><div class="section-heading"><h2>Your learning queue</h2><span id="count">0 videos</span></div><p class="hint">Add videos from your open tabs or paste a link. Your queue stays saved when focus is off.</p><button id="save-current" type="button">+ Save current video</button><label for="open-videos">Or choose an already-open video</label><select id="open-videos" aria-label="Open YouTube or Bilibili videos"></select><div class="open-video-actions"><button id="save-selected" type="button">Save selected video</button><button id="refresh-videos" type="button">Refresh list</button></div><p id="tab-access" class="hint"></p><label for="video-link">Or paste a YouTube or Bilibili video link</label><input id="video-link" type="url" placeholder="https://www.youtube.com/watch?v=…"><button id="save-link" type="button">Save link</button><p id="save-status" role="status" class="hint"></p><ul id="queue"></ul><p id="empty">Save a lecture to get started.</p></section>
+<footer>Stored on this device. No account or API key.</footer>
+<script src="session.js"></script><script src="videos.js"></script><script src="popup.js"></script>
+</body></html>

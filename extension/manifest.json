@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "name": "Lecture Lane",
+  "version": "0.7.3",
+  "description": "Save YouTube lectures manually and focus by hiding YouTube and Bilibili thumbnails.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "declarativeNetRequest"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Lecture Lane",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*"
+      ],
+      "js": [
+        "session.js",
+        "playlists.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.bilibili.com/*",
+        "https://search.bilibili.com/*",
+        "https://space.bilibili.com/*"
+      ],
+      "js": [
+        "session.js",
+        "videos.js",
+        "bilibili.js"
+      ],
+      "css": [
+        "bilibili.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://youtube.com/*",
+    "https://www.bilibili.com/*",
+    "https://search.bilibili.com/*",
+    "https://space.bilibili.com/*"
+  ],
+  "minimum_chrome_version": "101",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>Lecture Lane — an open book with a play symbol</title>
+  <rect x="4" y="4" width="88" height="88" rx="22" fill="#294f3d"/>
+  <path d="M24 28 45 33V77L24 72Z" fill="#fffaf0"/>
+  <path d="M51 33 78 28V72L51 77Z" fill="#dce9b8"/>
+  <path d="M59 42 73 52 59 62Z" fill="#294f3d"/>
+</svg>

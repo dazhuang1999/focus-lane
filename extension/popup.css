@@ -1,0 +1,12 @@
+*{box-sizing:border-box}body{margin:0;padding:24px;width:390px;background:#f7f8f2;color:#20352d;font:14px/1.5 system-ui,sans-serif}header{display:flex;gap:12px;align-items:center;margin-bottom:25px}.mark{background:#dce9b8;border-radius:14px;padding:5px 14px;font-size:28px}h1{font-size:22px;letter-spacing:-.7px;margin:0}header p{font-size:11px;margin:2px 0;color:#64746a}label{display:block;font-weight:650;margin:16px 0 7px}input:not([type=checkbox]),textarea{width:100%;padding:12px;border:1px solid #ced7c9;border-radius:10px;background:white;color:#20352d;font:inherit;resize:vertical}input:focus,textarea:focus{outline:2px solid #8eac63;outline-offset:2px}.hint{color:#66756c;font-size:12px;margin:8px 0}.check{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500}button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:8px 12px;background:#e5eadc;color:#20352d}.primary{width:100%;background:#294f3d;color:white;padding:12px;margin-top:10px;font-weight:650}.session{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #dce2d4}#status{font-weight:650}#message{font-size:12px;color:#52673c}.section-heading{display:flex;justify-content:space-between;align-items:center}h2{font-size:15px;margin:18px 0 5px}#count{font-size:11px;color:#66756c}ul{list-style:none;padding:0}li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e1e5dc}li a{flex:1;color:#294f3d;text-decoration:none;font-size:12px}li button{padding:3px 8px}#empty{font-size:12px;color:#66756c;padding:12px 0}footer{margin-top:20px;color:#788478;font-size:10px}
+
+button:disabled{opacity:.5;cursor:not-allowed}
+
+select{width:100%;padding:10px;border:1px solid #ced7c9;border-radius:9px;background:white;color:#20352d;font:inherit}.open-video-actions{display:flex;gap:8px;margin-top:8px}
+.session .primary{width:auto;margin:0;padding:9px 14px}
+
+#save-link{display:block;margin-top:10px}
+button:focus-visible,select:focus-visible{outline:2px solid #8eac63;outline-offset:2px}
+button:not(:disabled):hover{filter:brightness(.96)}
+
+header .mark{display:block;width:48px;height:48px;flex-shrink:0;padding:0;background:transparent;border-radius:0}

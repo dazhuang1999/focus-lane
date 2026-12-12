@@ -1,0 +1,56 @@
+/* Keep card geometry intact so YouTube's infinite feed stays filled. */
+.ll-filtered :is(ytd-thumbnail, yt-thumbnail-view-model, .yt-lockup-view-model__content-image, a#thumbnail, #mouseover-overlay, ytd-video-preview),
+.ll-filtered :is(ytd-thumbnail, yt-thumbnail-view-model, .yt-lockup-view-model__content-image, a#thumbnail, #mouseover-overlay, ytd-video-preview) * {
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+/* Shorts also keep their slots and titles rather than collapsing the feed. */
+html.ll-active:not(.ll-show-thumbnails) :is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts], ytd-reel-item-renderer, yt-shorts-lockup-view-model) :is(ytd-thumbnail, a#thumbnail, .shortsLockupViewModelHostThumbnailContainer),
+html.ll-active:not(.ll-show-thumbnails) :is(ytd-reel-shelf-renderer, ytd-rich-shelf-renderer[is-shorts], ytd-reel-item-renderer, yt-shorts-lockup-view-model) :is(ytd-thumbnail, a#thumbnail, .shortsLockupViewModelHostThumbnailContainer) * {
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+html.ll-active:not(.ll-show-comments) ytd-comments,html.ll-active .ytp-endscreen-content,html.ll-active .ytp-ce-element,html.ll-active ytd-display-ad-renderer,html.ll-active ytd-ad-slot-renderer{display:none!important}
+#ll-panel{position:fixed;bottom:22px;left:22px;z-index:2100;max-width:min(640px,calc(100vw - 44px));display:flex;align-items:center;gap:12px;background:#f1f5e6;color:#244a36;border:1px solid #c5d1ac;border-radius:14px;box-shadow:0 8px 30px #0003;padding:12px 16px;font:13px/1.4 system-ui,sans-serif}
+#ll-panel[hidden]{display:none}#ll-label{max-width:330px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ll-panel button,.ll-save{border:0;border-radius:7px;background:#dce8c7;color:#244a36;padding:7px 10px;cursor:pointer;font:12px system-ui,sans-serif;white-space:nowrap}.ll-save{display:inline-block;margin:6px 0}
+
+/* Suppress broken-image placeholders as well as already-loaded thumbnails in data saver. */
+html.ll-data-saver:not(.ll-show-thumbnails) :is(ytd-thumbnail,yt-thumbnail-view-model,.yt-lockup-view-model__content-image,a#thumbnail,#mouseover-overlay,ytd-video-preview),
+html.ll-data-saver:not(.ll-show-thumbnails) :is(ytd-thumbnail,yt-thumbnail-view-model,.yt-lockup-view-model__content-image,a#thumbnail,#mouseover-overlay,ytd-video-preview) *{visibility:hidden!important;pointer-events:none!important}
+
+/* Mask loaded thumbnails immediately, including layouts outside scanned cards. */
+html.ll-active:not(.ll-show-thumbnails) :is(ytd-thumbnail,yt-thumbnail-view-model,.yt-lockup-view-model__content-image,a#thumbnail,#mouseover-overlay,ytd-video-preview),
+html.ll-active:not(.ll-show-thumbnails) :is(ytd-thumbnail,yt-thumbnail-view-model,.yt-lockup-view-model__content-image,a#thumbnail,#mouseover-overlay,ytd-video-preview) *{visibility:hidden!important;pointer-events:none!important}
+
+/* Explicitly approved course lists override focus and data-saver masking. */
+html.ll-active .ll-keep-playlist :is(ytd-thumbnail,yt-thumbnail-view-model,a#thumbnail,yt-image,img),
+html.ll-active .ll-keep-playlist :is(ytd-thumbnail,yt-thumbnail-view-model,a#thumbnail,yt-image,img) *{visibility:visible!important;pointer-events:auto!important}
+
+.ll-page-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ll-page-controls button{border:0;border-radius:7px;background:#dce8c7;color:#244a36;padding:7px 10px;cursor:pointer;font:12px system-ui,sans-serif}
+.ll-page-controls .ll-save{margin:0}
+.ll-page-controls button[hidden]{display:none!important}
+.ll-page-controls button:focus-visible{outline:2px solid #8eac63;outline-offset:2px}
+
+/* Older injected versions may still have their unconditional comment rule. */
+html.ll-active.ll-show-comments ytd-comments{display:block!important;visibility:visible!important}
+/* Keep one save control in the toolbar, even if an old script adds its button. */
+ytd-watch-metadata #title > .ll-save{display:none!important}
+.ll-page-controls .ll-save ~ .ll-save{display:none!important}
+.ll-page-controls .ll-save{order:-1}
+#ll-panel ~ #ll-panel{display:none!important}
+html.ll-active.ll-show-thumbnails :is(ytd-thumbnail,yt-thumbnail-view-model,.yt-lockup-view-model__content-image,a#thumbnail,#mouseover-overlay,ytd-video-preview),
+html.ll-active.ll-show-thumbnails :is(ytd-thumbnail,yt-thumbnail-view-model,.yt-lockup-view-model__content-image,a#thumbnail,#mouseover-overlay,ytd-video-preview) *{visibility:visible!important;pointer-events:auto!important}
+#ll-panel{flex-wrap:wrap}
+#ll-panel button[hidden]{display:none!important}
+/* Per-video controls replace earlier page-wide thumbnail toggles. */
+#ll-panel,.ll-page-controls,.ll-panel-thumbnails{display:none!important}
+:is(ytd-rich-item-renderer,ytd-video-renderer,ytd-grid-video-renderer,ytd-compact-video-renderer,yt-lockup-view-model) > .ll-save{display:none!important}
+.ll-video-actions,.ll-watch-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+/* Keep the controls in front of positioned cover and preview layers. */
+.ll-video-actions,.ll-watch-actions{position:relative;z-index:2}
+.ll-video-actions button,.ll-watch-actions button,#ll-panel-v3 button{border:0;border-radius:7px;background:#dce8c7;color:#244a36;padding:7px 10px;cursor:pointer;font:12px system-ui,sans-serif}
+.ll-video-actions button[hidden],.ll-watch-actions button[hidden],#ll-panel-v3[hidden]{display:none!important}
+#ll-panel-v3{position:fixed;bottom:22px;left:22px;z-index:2100;display:flex;gap:12px;align-items:center;background:#f1f5e6;color:#244a36;border:1px solid #c5d1ac;border-radius:14px;padding:12px 16px;font:13px system-ui,sans-serif}
+html.ll-active .ll-thumbnail-revealed :is(ytd-thumbnail,yt-thumbnail-view-model,.yt-lockup-view-model__content-image,a#thumbnail,#mouseover-overlay,ytd-video-preview),
+html.ll-active .ll-thumbnail-revealed :is(ytd-thumbnail,yt-thumbnail-view-model,.yt-lockup-view-model__content-image,a#thumbnail,#mouseover-overlay,ytd-video-preview) *{visibility:visible!important;pointer-events:auto!important}
