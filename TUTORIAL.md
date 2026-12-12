@@ -1,8 +1,8 @@
-# Build Lecture Lane: JavaScript, HTML, CSS, and system design
+# Build Focus Lane: JavaScript, HTML, CSS, and system design
 
-**Based on version 0.7.3**, declared in [manifest.json](extension/manifest.json).
+**Based on version 0.7.4**, declared in [manifest.json](extension/manifest.json).
 
-Build a small Chrome extension that helps you choose what to watch deliberately. Lecture Lane saves videos you select, masks distracting thumbnails while focus is on, and lets you reveal useful content when you need it. Its interface uses plain HTML, CSS, and JavaScript. There is no keyword matching, AI-agent connection, account, or model API.
+Build a small Chrome extension that helps you choose what to watch deliberately. Focus Lane saves videos you select, masks distracting thumbnails while focus is on, and lets you reveal useful content when you need it. Its interface uses plain HTML, CSS, and JavaScript. There is no keyword matching, AI-agent connection, account, or model API.
 
 This tutorial combines a small practice build with a guided tour of the complete implementation. Examples labeled **practice** or **simplified** illustrate one concept; they do not implement every production feature.
 
@@ -11,7 +11,7 @@ You need Chrome and a text editor. Node.js runs the tests. Python and Pillow are
 ## 1. Try the current version
 
 1. Open `chrome://extensions`, enable Developer mode, and choose **Load unpacked** → this project’s `extension` folder.
-2. Pin Lecture Lane and open its popup.
+2. Pin Focus Lane and open its popup.
 3. Open a YouTube or Bilibili video. Use **Save current video**, choose an already-open video, paste a supported video link, or use the on-page **Add video** button.
 4. Close and reopen the popup: the queue should persist.
 5. Click **Start focus**, try the controls below, then **Stop focus**.
@@ -133,7 +133,7 @@ This checkpoint stores focus state; it does not yet change YouTube. `chrome` is 
 
 Synchronous statements finish before the next statement runs. Reading an input, copying an object, and assigning `textContent` are synchronous operations in the popup. A storage request returns a Promise while Chrome handles the request; its result becomes available later.
 
-| Operation in Lecture Lane | What the caller gets immediately | How completion is handled |
+| Operation in Focus Lane | What the caller gets immediately | How completion is handled |
 | --- | --- | --- |
 | `document.querySelector(...)` | Element or `null` | Continue directly |
 | `revealed.add(id)` | The Set | Continue directly |
@@ -233,7 +233,7 @@ To mask a thumbnail:
 
 Suppose an input has `width: 320px`, `padding: 12px`, and a 1 px border on both sides. With `content-box`, its outer border width is `320 + 24 + 2 = 346px`. With `border-box`, that outer width stays 320 px, leaving 294 px for content. Margin is outside both calculations. [MDN: the box model](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction)
 
-Lecture Lane's popup starts with `* { box-sizing: border-box; }`. This helps its full-width inputs fit the fixed popup width. The Save link spacing fix uses `margin-top: 10px` on the button, giving it distance from the field without making the field taller.
+Focus Lane's popup starts with `* { box-sizing: border-box; }`. This helps its full-width inputs fit the fixed popup width. The Save link spacing fix uses `margin-top: 10px` on the button, giving it distance from the field without making the field taller.
 
 Use **padding** for space inside a control, **margin** for space around it, and **gap** for spacing between children in a flex/grid layout. These solve different layout problems.
 
@@ -284,7 +284,7 @@ Useful selectors from the actual code:
 
 ### 4.4 Choose the right kind of hiding
 
-| Method | Layout space | Interaction considerations | Lecture Lane use |
+| Method | Layout space | Interaction considerations | Focus Lane use |
 | --- | --- | --- | --- |
 | `visibility: hidden` | Preserved | Hidden element is unavailable for normal interaction | Thumbnail areas |
 | `display: none` | Removed | Element is removed from layout | Comments and inactive controls |
@@ -439,7 +439,7 @@ DOM event dispatch does not wait for an async listener's returned Promise. Handl
 
 ### 6.2 Why an observer needs debouncing
 
-A MutationObserver reports DOM changes asynchronously in batches rather than calling your callback inside each `append()` call. YouTube may add many cards during one update, and Lecture Lane adds controls of its own. Filtering out owned controls avoids reacting to those insertions. [MDN: MutationObserver](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver)
+A MutationObserver reports DOM changes asynchronously in batches rather than calling your callback inside each `append()` call. YouTube may add many cards during one update, and Focus Lane adds controls of its own. Filtering out owned controls avoids reacting to those insertions. [MDN: MutationObserver](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver)
 
 Our debouncer keeps one timer ID in a closure. Each call cancels the pending timer and starts another. The 120 ms delay is a requested delay, not an exact appointment; busy execution or browser throttling can make it later. It does not cancel a scan that has already started. [MDN: setTimeout](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout)
 
@@ -535,7 +535,7 @@ A sidebar playlist, a full playlist page, and a recommendation card advertising 
 
 YouTube’s watch row and Bilibili’s video-title row include **Show comments**. Clicking reveals the comment container and scrolls it into view, helping the website’s lazy rendering run. The label becomes **Hide comments**; the choice resets on navigation or stopping focus.
 
-Bilibili’s comments include a `bili-comments` custom element with a shadow root. Lecture Lane changes the outer container’s visibility; the website still owns loading and rendering the comments inside it.
+Bilibili’s comments include a `bili-comments` custom element with a shadow root. Focus Lane changes the outer container’s visibility; the website still owns loading and rendering the comments inside it.
 
 Bilibili uses dedicated data attributes, `data-ll-bili-comments` and `data-ll-bili-thumbnails`, alongside classes. Explicit show rules override earlier hiding styles that might remain during development.
 
@@ -567,7 +567,7 @@ Update the button label and `aria-pressed` from state rather than inferring stat
 
 Bilibili's `bili-comments` is a custom element. Its shadow tree contains its own comment renderers. Ordinary document selectors do not cross that boundary automatically, and document styles do not freely target internal shadow elements. An open shadow root can be inspected through `element.shadowRoot`. [MDN: shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM)
 
-Lecture Lane avoids rewriting those internals. It controls the outer `#commentapp`/comment host, then lets Bilibili render its own content. Changing an outer wrapper's `display` affects the whole section even though the implementation inside it is encapsulated.
+Focus Lane avoids rewriting those internals. It controls the outer `#commentapp`/comment host, then lets Bilibili render its own content. Changing an outer wrapper's `display` affects the whole section even though the implementation inside it is encapsulated.
 
 For a **read-only** DevTools investigation:
 
@@ -820,7 +820,7 @@ The existing tests use mocks to trigger several of these cases without relying o
 
 ## 11. Add the logo and finish the popup
 
-![Lecture Lane logo](extension/icons/icon-128.png)
+![Focus Lane logo](extension/icons/icon-128.png)
 
 The logo combines an open book and a play symbol. Cream and light-green pages sit on a dark-green rounded square. The mark remains simple enough for small toolbar sizes.
 
@@ -847,7 +847,7 @@ python3 tools/build_icons.py
 
 The script draws at high resolution and downsamples with Lanczos filtering. Its coordinates mirror the SVG rather than parsing it, so change both sources when redesigning the mark. No image generation is needed when running the extension.
 
-For popup polish, inspect `popup.css`: spacing separates the link box from **Save link**, button hover styling gives feedback, and keyboard focus outlines make navigation clearer. The decorative header image has an empty `alt` because the neighboring Lecture Lane heading already supplies the name.
+For popup polish, inspect `popup.css`: spacing separates the link box from **Save link**, button hover styling gives feedback, and keyboard focus outlines make navigation clearer. The decorative header image has an empty `alt` because the neighboring Focus Lane heading already supplies the name.
 
 ## 12. Verify the implementation
 

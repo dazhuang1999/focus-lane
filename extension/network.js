@@ -24,7 +24,7 @@
           await api.declarativeNetRequest.updateDynamicRules({ removeRuleIds: ids, addRules });
           await api.storage.local.set({ networkStatus: addRules.length ? 'Thumbnail downloads blocked during focus.' : 'Thumbnail downloads allowed.' });
         } catch (error) {
-          await api.storage.local.set({ networkStatus: `Data saver unavailable: ${error.message}. Reload Lecture Lane to apply its new permission.` });
+          await api.storage.local.set({ networkStatus: `Data saver unavailable: ${error.message}. Reload Focus Lane to apply its new permission.` });
           throw error;
         }
       });

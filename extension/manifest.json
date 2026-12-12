@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Lecture Lane",
-  "version": "0.7.3",
+  "name": "Focus Lane",
+  "version": "0.7.4",
   "description": "Save YouTube lectures manually and focus by hiding YouTube and Bilibili thumbnails.",
   "permissions": [
     "storage",
@@ -11,7 +11,7 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Lecture Lane",
+    "default_title": "Focus Lane",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",

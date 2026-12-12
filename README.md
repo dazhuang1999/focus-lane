@@ -1,4 +1,4 @@
-# Lecture Lane
+# Focus Lane
 
 A small Chrome extension: manually save YouTube and Bilibili videos and start or stop focus. Focus hides supported YouTube and Bilibili thumbnails while preserving titles and card layout. There are no keywords, automatic relevance judgments, or AI-agent connections.
 

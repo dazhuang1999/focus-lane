@@ -52,7 +52,7 @@ $('save-current').onclick = async () => {
 async function refreshVideos() {
   const previous = $('open-videos').value;
   const access = await chrome.permissions.contains({ origins: ['https://www.youtube.com/*'] });
-  $('tab-access').textContent = access ? '' : 'Chrome is not granting YouTube tab access. Reload Lecture Lane in chrome://extensions and check its YouTube site access. You can save a pasted link below.';
+  $('tab-access').textContent = access ? '' : 'Chrome is not granting YouTube tab access. Reload Focus Lane in chrome://extensions and check its YouTube site access. You can save a pasted link below.';
   const tabs = await LectureVideos.openVideos(chrome);
   $('open-videos').replaceChildren();
   if (!tabs.length) {
@@ -73,7 +73,7 @@ $('save-selected').onclick = async () => {
   catch (error) { $('save-status').textContent = `Could not save: ${error.message}`; }
   finally { $('save-selected').disabled = !$('open-videos').value; }
 };
-refreshVideos().catch(error => { $('save-status').textContent = `Could not list tabs: ${error.message}. Reload Lecture Lane in chrome://extensions.`; });
+refreshVideos().catch(error => { $('save-status').textContent = `Could not list tabs: ${error.message}. Reload Focus Lane in chrome://extensions.`; });
 
 $('save-link').onclick = async () => {
   const input = $('video-link').value.trim();
