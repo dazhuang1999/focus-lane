@@ -38,3 +38,11 @@ Manually check saving from existing/background tabs, persistence after reopening
 ## Logo
 
 The logo combines an open book with a play symbol. The editable source is [logo.svg](extension/icons/logo.svg); Chrome uses the accompanying 16, 32, 48, and 128 pixel PNG exports. To regenerate them, run `python3 tools/build_icons.py` with Pillow installed. The same artwork appears in the popup header.
+
+## Builders
+
+Focus Lane was built by Matt Cui and OpenAI Codex, an AI coding assistant.
+
+## License
+
+Focus Lane is available under the [MIT License](LICENSE).
